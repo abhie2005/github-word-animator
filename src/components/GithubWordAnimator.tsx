@@ -58,13 +58,19 @@ export default function GithubWordAnimator({ username, word }: GithubWordAnimato
     const startRow = 1;
 
     const newWordData = new Array(width * height).fill(0);
+    const endCol = startCol + textWidth - 1;
     
-    // Fill with noise background
-    for (let i = 0; i < width * height; i++) {
-        const faint = Math.random();
-        if (faint > 0.95) newWordData[i] = 2;
-        else if (faint > 0.8) newWordData[i] = 1;
-        else newWordData[i] = 0;
+    // Fill with noise background ONLY if outside the padding zone
+    for (let r = 0; r < height; r++) {
+        for (let c = 0; c < width; c++) {
+            // Check if column is at least 3 boxes away from the text bounding box
+            if (c <= startCol - 3 || c >= endCol + 3) {
+                const faint = Math.random();
+                const index = r * width + c;
+                if (faint > 0.95) newWordData[index] = 2;
+                else if (faint > 0.8) newWordData[index] = 1;
+            }
+        }
     }
 
     // Overlay text
